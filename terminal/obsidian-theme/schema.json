@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yume-design.local/schemas/terminal-theme.json",
+  "title": "Yume terminal theme",
+  "description": "A terminal palette and semantic token source for adapters.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "id", "name", "appearance", "terminal", "tokens"],
+  "properties": {
+    "$schema": { "const": "./schema.json" },
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "appearance": { "enum": ["dark", "light"] },
+    "terminal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "background",
+        "foreground",
+        "cursor",
+        "cursorText",
+        "selectionBackground",
+        "selectionForeground",
+        "ansi",
+        "brights"
+      ],
+      "properties": {
+        "background": { "$ref": "#/$defs/hexColor" },
+        "foreground": { "$ref": "#/$defs/hexColor" },
+        "cursor": { "$ref": "#/$defs/hexColor" },
+        "cursorText": { "$ref": "#/$defs/hexColor" },
+        "selectionBackground": { "$ref": "#/$defs/hexColor" },
+        "selectionForeground": { "$ref": "#/$defs/hexColor" },
+        "ansi": { "$ref": "#/$defs/palette" },
+        "brights": { "$ref": "#/$defs/palette" }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "intent", "bg"],
+      "properties": {
+        "text": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["primary", "muted", "subtle", "faint"],
+          "properties": {
+            "primary": { "$ref": "#/$defs/hexColor" },
+            "muted": { "$ref": "#/$defs/hexColor" },
+            "subtle": { "$ref": "#/$defs/hexColor" },
+            "faint": { "$ref": "#/$defs/hexColor" }
+          }
+        },
+        "intent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["success", "danger", "warning", "info", "structure", "accent"],
+          "properties": {
+            "success": { "$ref": "#/$defs/hexColor" },
+            "danger": { "$ref": "#/$defs/hexColor" },
+            "warning": { "$ref": "#/$defs/hexColor" },
+            "info": { "$ref": "#/$defs/hexColor" },
+            "structure": { "$ref": "#/$defs/hexColor" },
+            "accent": { "$ref": "#/$defs/hexColor" }
+          }
+        },
+        "bg": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["surface", "highlight", "selection"],
+          "properties": {
+            "surface": { "$ref": "#/$defs/hexColor" },
+            "highlight": { "$ref": "#/$defs/hexColor" },
+            "selection": { "$ref": "#/$defs/hexColor" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-F]{6}$"
+    },
+    "palette": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": { "$ref": "#/$defs/hexColor" }
+    }
+  }
+}
